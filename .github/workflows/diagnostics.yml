@@ -1,0 +1,16 @@
+name: Diagnostics
+
+on:
+  workflow_dispatch:
+
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: System information
+        run: |
+          python --version
+          git --version
+          df -h
+          free -h
