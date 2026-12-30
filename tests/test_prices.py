@@ -2,7 +2,7 @@ from release_lab import calculate_gross_price, calculate_net_price
 
 
 def test_gross_price():
-    assert calculate_gross_price(100, 0.19) == 120.0
+    assert calculate_gross_price(100, 0.19) == 119.0
 
 
 def test_net_price():
