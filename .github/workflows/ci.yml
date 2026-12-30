@@ -29,16 +29,13 @@ jobs:
       - name: Inspect repository
         run: ls -la
 
-      - name: Simulate failure
-        run: exit 1
+      - name: Check API key
+        env:
+          DEMO_API_KEY: ${{ secrets.DEMO_API_KEY }}
+        run: |
+          if [ -z "$DEMO_API_KEY" ]; then
+            echo "API key is missing"
+            exit 1
+          fi
 
-      - name: Subsequent step
-        run: echo "This step should not run"
-
-      - name: Error handling
-        if: failure()
-        run: echo "An error occurred"
-
-      - name: Cleanup
-        if: always()
-        run: echo "Cleanup completed"
+          echo "API key is configured"
