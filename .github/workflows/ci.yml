@@ -18,3 +18,6 @@ jobs:
           pwd
           uname -a
           python --version
+
+      - name: Inspect workspace
+        run: ls -la
