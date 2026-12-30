@@ -26,9 +26,18 @@ jobs:
           uv run --no-project --python 3.14 python --version
 
       - name: Synchronize project
-        run: uv sync --locked
+        run: uv sync --locked --group lint --group test
 
       - name: Inspect project environment
         run: |
           uv pip list
           uv run --locked python -c "import release_lab; print(release_lab.__file__)"
+
+      - name: Lint code
+        run: uv run --locked --group lint ruff check .
+
+      - name: Check formatting
+        run: uv run --locked --group lint ruff format --check .
+
+      - name: Run tests
+        run: uv run --locked --group test pytest -v
