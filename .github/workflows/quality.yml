@@ -1,0 +1,26 @@
+name: Quality Checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install Python
+        run: uv python install 3.14
+
+      - name: Inspect environment
+        run: |
+          uv --version
+          uv python find 3.14
+          uv run --no-project --python 3.14 python --version
