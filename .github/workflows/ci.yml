@@ -1,0 +1,20 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello GitHub Actions
+        run: echo "Hello from GitHub Actions"
+
+      - name: Inspect runner
+        run: |
+          whoami
+          pwd
+          uname -a
+          python --version
