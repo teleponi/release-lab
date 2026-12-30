@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -16,25 +19,12 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.3
         with:
+          version: "0.14.0"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 
       - name: Install Python
         run: uv python install 3.14
-
-      - name: Inspect environment
-        run: |
-          uv --version
-          uv python find 3.14
-          uv run --no-project --python 3.14 python --version
-
-      - name: Synchronize project
-        run: uv sync --locked
-
-      - name: Inspect project environment
-        run: |
-          uv pip list
-          uv run --locked python -c "import release_lab; print(release_lab.__file__)"
 
       - name: Run Tox
         run: uv run --locked tox -e lint,py314
