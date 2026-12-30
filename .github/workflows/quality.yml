@@ -24,3 +24,11 @@ jobs:
           uv --version
           uv python find 3.14
           uv run --no-project --python 3.14 python --version
+
+      - name: Synchronize project
+        run: uv sync --locked
+
+      - name: Inspect project environment
+        run: |
+          uv pip list
+          uv run --locked python -c "import release_lab; print(release_lab.__file__)"
