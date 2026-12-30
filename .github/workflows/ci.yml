@@ -21,3 +21,9 @@ jobs:
 
       - name: Inspect workspace
         run: ls -la
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Inspect repository
+        run: ls -la
