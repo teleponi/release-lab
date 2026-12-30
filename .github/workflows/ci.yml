@@ -34,3 +34,11 @@ jobs:
 
       - name: Subsequent step
         run: echo "This step should not run"
+
+      - name: Error handling
+        if: failure()
+        run: echo "An error occurred"
+
+      - name: Cleanup
+        if: always()
+        run: echo "Cleanup completed"
