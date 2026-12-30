@@ -11,6 +11,17 @@ jobs:
       - name: System information
         run: |
           python --version
+          hostname
           git --version
           df -h
           free -h
+
+  python-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Python information
+        run: |
+          python --version
+          which python
+          hostname
