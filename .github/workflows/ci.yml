@@ -28,3 +28,9 @@ jobs:
 
       - name: Inspect repository
         run: ls -la
+
+      - name: Simulate failure
+        run: exit 1
+
+      - name: Subsequent step
+        run: echo "This step should not run"
