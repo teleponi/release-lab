@@ -1,0 +1,35 @@
+[project]
+name = "release-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+  { name = "teleponi", email = "66423531+teleponi@users.noreply.github.com" },
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["tox>=4.71.1", "tox-uv>=1.40.1"]
+lint = ["ruff>=0.17.8"]
+test = ["pytest>=9.2.0"]
+
+[tool.tox]
+env_list = ["lint", "py312", "py313", "py314"]
+
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+description = "Run unit tests"
+package = "wheel"
+dependency_groups = ["test"]
+commands = [["pytest", "-v"]]
+
+[tool.tox.env.lint]
+description = "Check code quality"
+package = "skip"
+dependency_groups = ["lint"]
+commands = [["ruff", "check", "."], ["ruff", "format", "--check", "."]]
