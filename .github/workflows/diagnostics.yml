@@ -16,7 +16,11 @@ jobs:
           df -h
           free -h
 
+      - name: Create marker
+        run: touch /tmp/job-marker.txt
+
   python-info:
+    needs: system-info
     runs-on: ubuntu-latest
 
     steps:
@@ -25,3 +29,11 @@ jobs:
           python --version
           which python
           hostname
+
+      - name: Check marker
+        run: |
+          if [ -f /tmp/job-marker.txt ]; then
+            echo "Marker exists"
+          else
+            echo "Marker does not exist"
+          fi
