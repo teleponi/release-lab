@@ -26,6 +26,9 @@ jobs:
             tox-env: py313
           - python-version: "3.14"
             tox-env: py314
+          - os: ubuntu-24.04
+            python-version: "3.14"
+            tox-env: py314
 
     steps:
       - name: Checkout repository
