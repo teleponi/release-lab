@@ -4,17 +4,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  platform-matrix:
+  combined-matrix:
     runs-on: ${{ matrix.os }}
 
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.12", "3.13", "3.14"]
 
     steps:
       - name: Show matrix configuration
         run: |
           echo "Matrix OS: ${{ matrix.os }}"
+          echo "Target Python: ${{ matrix.python-version }}"
           echo "Runner OS: ${{ runner.os }}"
           echo "Runner architecture: ${{ runner.arch }}"
           python --version
