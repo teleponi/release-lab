@@ -27,6 +27,7 @@ description = "Run unit tests"
 package = "wheel"
 dependency_groups = ["test"]
 commands = [["pytest", "-v"]]
+uv_python_preference = "only-managed"
 
 [tool.tox.env.lint]
 description = "Check code quality"
