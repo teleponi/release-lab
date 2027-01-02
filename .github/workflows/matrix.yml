@@ -1,0 +1,19 @@
+name: Matrix Tests
+
+on:
+  workflow_dispatch:
+
+jobs:
+  python-matrix:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Show matrix configuration
+        run: |
+          echo "Python version: ${{ matrix.python-version }}"
+          echo "Runner OS: ${{ runner.os }}"
+          python --version
