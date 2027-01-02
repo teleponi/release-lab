@@ -3,6 +3,9 @@ name: Matrix Tests
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   combined-matrix:
     runs-on: ${{ matrix.os }}
@@ -12,23 +15,30 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.12", "3.13", "3.14"]
 
+        include:
+          - python-version: "3.12"
+            tox-env: py312
+          - python-version: "3.13"
+            tox-env: py313
+          - python-version: "3.14"
+            tox-env: py314
+
     steps:
-      - name: Show matrix configuration
-        run: |
-          echo "Matrix OS: ${{ matrix.os }}"
-          echo "Target Python: ${{ matrix.python-version }}"
-          echo "Runner OS: ${{ runner.os }}"
-          echo "Runner architecture: ${{ runner.arch }}"
-          python --version
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.3
         with:
           version: "0.14.0"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
 
       - name: Install Python
         run: uv python install ${{ matrix.python-version }}
 
       - name: Verify Python version
-        run: |
-          uv run --no-project --python ${{ matrix.python-version }} python --version
+        run: uv run --no-project --python ${{ matrix.python-version }} python --version
+
+      - name: Run Tox
+        run: uv run --locked tox -e ${{ matrix.tox-env }}
